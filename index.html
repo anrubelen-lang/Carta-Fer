@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Fer 💛</title>
+    <style>
+        body {
+            margin: 0;
+            background: #ffe6f2;
+            font-family: "Verdana";
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Corazones animados */
+        .corazon {
+            position: fixed;
+            bottom: -50px;
+            color: #ff3385;
+            font-size: 25px;
+            animation: subir 4s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes subir {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-120vh) scale(1.8); }
+        }
+
+        /* Botón */
+        #boton {
+            padding: 15px 25px;
+            font-size: 20px;
+            background: #ff3385;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: 0.2s;
+        }
+
+        #boton:hover {
+            transform: scale(1.1);
+        }
+
+        /* Carta oculta */
+        .carta {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0px 0px 20px rgba(0,0,0,0.2);
+            animation: aparecer 1.2s ease-in-out;
+        }
+
+        @keyframes aparecer {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        h1 { color: #ff3385; }
+        p { font-size: 18px; }
+    </style>
+</head>
+<body>
+
+    <!-- Música (no suena hasta que ella toque) -->
+    <audio id="musica" src="musica.mp3"></audio>
+
+    <!-- Botón inicial -->
+    <button id="boton">Presiona aquí mi vida ✨</button>
+
+    <!-- Carta -->
+    <div class="carta" id="carta">
+        <h1>Espero que te guste ❤️</h1>
+        <p>
+            Esta cartita es para el amor de mi vida, espero que te recuperes,
+            recuerda que juntos podemos salir adelante y siempre estaré a tu lado
+            en las buenas y en las malas. <br><br>
+            Te amo infinitoooooo, mi princesa ✨
+        </p>
+    </div>
+
+    <script>
+        // Crear corazones animados
+        function crearCorazon() {
+            const corazon = document.createElement("div");
+            corazon.classList.add("corazon");
+            corazon.innerHTML = "❤️";
+            corazon.style.left = Math.random() * 100 + "vw";
+            corazon.style.animationDuration = 3 + Math.random() * 2 + "s";
+            document.body.appendChild(corazon);
+
+            setTimeout(() => corazon.remove(), 5000);
+        }
+        setInterval(crearCorazon, 500);
+
+        // Mostrar carta y activar música
+        const boton = document.getElementById("boton");
+        const carta = document.getElementById("carta");
+        const musica = document.getElementById("musica");
+
+        boton.onclick = () => {
+            boton.style.display = "none";
+            carta.style.display = "block";
+            musica.play();  // empieza la música
+        };
+    </script>
+
+</body>
+</html>
